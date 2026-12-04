@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neil Patel</title>
+<meta name="description" content="Neil Patel is a general dentist in Regina, Saskatchewan, with a Master of Education, now studying law at the University of Calgary.">
+<meta name="theme-color" content="#14233f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314233f'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400..600&display=swap">
+<link rel="preload" as="image" href="media/dentistry.jpg">
+<style>
+/* VOICE   formal and calm: a dentist, educator and law student introducing himself
+   IDEA    the room sign from his own lecture-hall film: a quiet directory of rooms, with what is on "Now"
+   PICTURE his four films, full-bleed behind his name, crossfading clinic, lecture hall, courtroom and lab on a loop
+   COLOUR  white ground, suit-navy ink and closing band, dental-chair mint as the single accent
+   TYPE    Newsreader for names and titles, Inter for everything read
+   LAYOUT  laptop: film fills the screen, name bottom left, scene reel bottom right; sections pin their title left, entries right.
+           phone: name, intro, then the reel over the film; sections stack with dates above titles */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#121a2a,#e8edf5);--soft:light-dark(#2e3749,#c5cfdd);--muted:light-dark(#596377,#97a3b8);--rule:light-dark(#e3e7ee,#1d2839);--head:light-dark(#14233f,#f2f5fa);--navy:light-dark(#14233f,#111d33);--pill:light-dark(#14233f,#22365c);--mint:#9fd8c4;--serif:"Newsreader","Iowan Old Style",Charter,Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--gut:max(5vw,16px);--ease:cubic-bezier(.2,.7,.2,1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+img,video{max-width:100%}
+button{font:inherit}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.wrap{width:min(1240px,100% - 2*var(--gut));margin-inline:auto}
+.skip{position:fixed;left:16px;top:-64px;z-index:50;padding:10px 14px;border-radius:8px;background:var(--bg);color:var(--ink);transition:top .2s}
+.skip:focus{top:12px}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;color:#fff;transition:background-color .45s,color .45s,box-shadow .45s}
+.top .wrap{position:relative;display:flex;align-items:center;gap:24px;height:64px}
+.brand{font:500 21px/1 var(--serif);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.links{position:relative;display:flex;gap:clamp(14px,2vw,28px);margin-left:auto}
+.links a{padding:12px 0;font:500 14px/1 var(--sans);text-decoration:none;white-space:nowrap;opacity:.8;transition:opacity .2s}
+.brand,.links,.links a{flex:none}
+.links a:hover,.links a[aria-current]{opacity:1}
+.ind{position:absolute;left:0;bottom:3px;width:0;height:2px;border-radius:2px;background:currentColor;opacity:0;transition:transform .55s var(--ease),width .55s var(--ease),opacity .3s}
+.top.solid{color:var(--ink);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 1px 0 var(--rule)}
+@media (min-width:760px){.top:not(.solid) .brand{opacity:0;transform:translateY(8px);pointer-events:none}}
+@media (max-width:759px){.top .wrap{width:100%;height:52px;padding-inline:var(--gut);gap:20px;overflow-x:auto;scrollbar-width:none}.top .wrap::-webkit-scrollbar{display:none}.links{margin-left:0;gap:20px}.brand{font-size:18px}}
+
+/* hero: the films */
+.hero{position:fixed;top:0;left:0;right:0;height:100vh;height:100svh;z-index:0;overflow:hidden;color:#fff;background:#0b1220}
+.stage{position:absolute;inset:0;pointer-events:none;transform-origin:50% 60%;will-change:transform}
+.vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.vid.on{opacity:1;z-index:2}
+.vid.prev{opacity:1;z-index:1;transition:none}
+.shade{position:absolute;inset:0;z-index:3;background:linear-gradient(180deg,rgba(6,10,20,.5),rgba(6,10,20,0) 22%,rgba(6,10,20,0) 40%,rgba(6,10,20,.8)),rgba(6,10,20,.14)}
+.dim{position:absolute;inset:0;z-index:4;background:#060a14;opacity:0}
+.hero-in{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(28px,6vh,64px);will-change:transform,opacity}
+.hero-in .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px 40px}
+h1{margin:0;font:500 clamp(58px,10vw,148px)/.92 var(--serif);letter-spacing:-.03em;text-shadow:0 2px 30px rgba(6,10,20,.25)}
+.intro p{margin:22px 0 0;max-width:30em;font-size:clamp(17px,1.4vw,20px);line-height:1.5;color:rgba(255,255,255,.92)}
+.reel{position:relative;display:flex;align-items:flex-end;gap:14px}
+.seg{appearance:none;display:grid;align-content:end;gap:10px;min-height:44px;padding:10px 0;border:0;background:none;color:#fff;font:500 13px/1 var(--sans);text-align:left;cursor:pointer;opacity:.6;transition:opacity .3s}
+.seg.on,.seg:hover{opacity:1}
+.bar{position:relative;display:block;width:clamp(64px,6vw,96px);height:2px;border-radius:2px;background:rgba(255,255,255,.26);overflow:hidden}
+.bar b,.bar i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0)}
+.bar b{background:rgba(255,255,255,.32)}
+.bar i{background:var(--mint)}
+.pp{appearance:none;display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(6,10,20,.22);color:#fff;cursor:pointer;transition:background-color .2s}
+.pp:hover{background:rgba(255,255,255,.14)}
+.pp svg{width:14px;height:14px}
+.pp .play,.pp.paused .pause{display:none}
+.pp.paused .play{display:block}
+.spacer{height:100vh;height:100svh;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){.intro h1,.intro p,.reel{animation:rise 1.1s var(--ease) both}.intro p{animation-delay:.15s}.reel{animation-delay:.3s}}
+@media (prefers-reduced-motion:reduce){.vid{transition:none}}
+@media (max-width:999px){.hero-in .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.reel{padding-top:24px;gap:10px}.seg{flex:1 1 0}.bar{width:100%}.seg>span:first-child{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .4s}.seg.on>span:first-child{opacity:1}}
+
+/* sections */
+main{position:relative;z-index:1;background:var(--bg)}
+.sec>.grid{position:relative;padding-block:clamp(56px,8vw,112px)}
+.sec>.grid::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:var(--rule);transform-origin:left}
+.sec:first-child>.grid::before,.contact>.grid::before{display:none}
+h2{margin:0 0 32px;font:500 clamp(34px,3.4vw,50px)/1.04 var(--serif);letter-spacing:-.02em;color:var(--head);text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+@media (min-width:900px){.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(32px,5vw,88px)}.grid>h2{position:sticky;top:104px;align-self:start;margin:0}}
+h3{margin:0;font:600 18px/1.35 var(--sans)}
+.org{margin:4px 0 0;color:var(--muted)}
+.note{margin:8px 0 0;color:var(--soft)}
+.list{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:clamp(20px,3.4vw,48px);margin:0;padding:0;list-style:none}
+.list>li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;padding-block:24px;border-top:1px solid var(--rule)}
+.list>li:first-child{padding-top:4px;border-top:0}
+.when{margin:0;padding-top:2px;color:var(--muted);font:500 14px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+.when .d{display:block;white-space:nowrap}
+.now{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:2px 10px 2px 8px;border-radius:99px;background:var(--pill);color:#fff;font:600 13px/1.5 var(--sans)}
+.now::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint)}
+.pts{display:grid;gap:8px;max-width:68ch;margin:12px 0 0;padding-left:1.15em;color:var(--soft)}
+.pts li::marker{color:var(--muted)}
+.edu h3{font:500 clamp(24px,2.5vw,31px)/1.15 var(--serif);letter-spacing:-.01em}
+.edu .when{padding-top:7px}
+@media (max-width:600px){.list{grid-template-columns:minmax(0,1fr)}.when{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin-bottom:6px;padding-top:0}.edu .when{padding-top:0}.now{margin-top:0}}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,4vw,56px)}
+.skills h3{font:500 clamp(22px,2vw,26px)/1.2 var(--serif)}
+@media (max-width:700px){.skills{grid-template-columns:minmax(0,1fr)}}
+.reg{margin:0;padding:0;list-style:none}
+.reg li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 32px;padding-block:18px;border-top:1px solid var(--rule)}
+.reg li:first-child{padding-top:4px;border-top:0}
+.reg h3{font-size:17px}
+.reg .org{grid-column:1;margin:0}
+.yr{grid-column:2;grid-row:1;margin:0;color:var(--muted);font:500 14px/1.6 var(--sans);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+@media (max-width:600px){.reg li{grid-template-columns:minmax(0,1fr)}.yr{grid-column:1;grid-row:auto;order:1;text-align:left}}
+.pub h3{max-width:30em;font:500 clamp(24px,2.6vw,32px)/1.2 var(--serif);letter-spacing:-.01em;text-wrap:pretty}
+.src{margin:14px 0 0}
+.by{margin:10px 0 0;color:var(--muted);font-size:15px}
+.by b{color:var(--ink);font-weight:600}
+.doi{display:inline-block;margin-top:18px;font-weight:500;overflow-wrap:anywhere}
+.contact{background:var(--navy);color:#fff}
+.contact h2{color:#fff}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin:0}
+.mail a{font:500 clamp(26px,3.6vw,46px)/1.15 var(--serif);letter-spacing:-.01em;text-decoration-color:color-mix(in srgb,var(--mint) 75%,transparent);text-decoration-thickness:2px;text-underline-offset:9px;overflow-wrap:anywhere}
+.copy{appearance:none;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid rgba(255,255,255,.5);background:none;color:#fff;font:500 14px/1 var(--sans);cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.1)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px 36px;border-top:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.72);font-size:14px}
+
+/* section transitions (added by the script, so nothing hides without it) */
+.anim .rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.anim .rv.in{opacity:1;transform:none}
+.anim .sec>.grid::before{transform:scaleX(0);transition:transform 1.4s var(--ease)}
+.anim .sec.in>.grid::before{transform:none}
+
+@media print{.top,.stage,.reel,.spacer,.skip,.copy{display:none}.hero{position:static;height:auto;background:none;color:var(--ink)}.hero-in{position:static;padding:0 0 24px;opacity:1!important;transform:none!important}.intro p{color:var(--ink)}.anim .rv{opacity:1;transform:none}.grid>h2{position:static}.contact,.contact h2,.foot{background:none;color:var(--ink)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">Neil Patel</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#licences">Licences</a>
+      <a href="#awards">Awards</a>
+      <a href="#publications">Publications</a>
+      <a href="#contact">Contact</a>
+      <span class="ind" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" aria-label="Introduction">
+  <div class="stage" aria-hidden="true">
+    <video class="vid on" data-name="dentistry" poster="media/dentistry.jpg" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    <video class="vid" data-name="teaching" data-poster="media/teaching.jpg" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    <video class="vid" data-name="law" data-poster="media/law.jpg" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    <video class="vid" data-name="research" data-poster="media/research.jpg" muted playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+    <div class="shade"></div>
+    <div class="dim"></div>
+  </div>
+  <div class="hero-in">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Neil Patel</h1>
+        <p>General dentist in Regina, Saskatchewan, with a Master of Education, now studying law at the University of Calgary.</p>
+      </div>
+      <div class="reel" role="group" aria-label="Background films">
+        <button class="seg on" id="seg-dentistry" type="button" aria-current="true"><span>Dentistry</span><span class="bar"><b></b><i></i></span></button>
+        <button class="seg" id="seg-teaching" type="button" aria-current="false"><span>Teaching</span><span class="bar"><b></b><i></i></span></button>
+        <button class="seg" id="seg-law" type="button" aria-current="false"><span>Law</span><span class="bar"><b></b><i></i></span></button>
+        <button class="seg" id="seg-research" type="button" aria-current="false"><span>Research</span><span class="bar"><b></b><i></i></span></button>
+        <button class="pp" id="pp" type="button" aria-pressed="false" aria-label="Pause background films">
+          <svg class="pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="8.5" y="1" width="3.5" height="12" rx="1" fill="currentColor"/></svg>
+          <svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.6v10.8a.6.6 0 0 0 .9.5l8.8-5.4a.6.6 0 0 0 0-1L3.9 1.1a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="spacer" id="top" aria-hidden="true"></div>
+
+<main id="main">
+  <section class="sec" id="education" aria-labelledby="h-education">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-education">Education</h2>
+      <ul class="list edu">
+        <li class="rv">
+          <p class="when"><span class="d">2026 – 2029</span><span class="now">Now</span></p>
+          <div><h3>Juris Doctor (JD)</h3><p class="org">University of Calgary</p></div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">2022 – 2023</span></p>
+          <div><h3>Master of Education (MEd)</h3><p class="org">University of Ottawa</p></div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">2018 – 2022</span></p>
+          <div><h3>Doctor of Dental Medicine (DMD)</h3><p class="org">University of Saskatchewan, College of Dentistry</p></div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">2014 – 2018</span></p>
+          <div><h3>Honours Bachelor of Science (HBSc)</h3><p class="org">University of Toronto</p><p class="note">High Distinction. Specialist in Molecular Biology and Biotechnology, Co-op Program.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="experience" aria-labelledby="h-experience">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-experience">Experience</h2>
+      <ul class="list">
+        <li class="rv">
+          <p class="when"><span class="d">Jul. 2022 – Present</span><span class="now">Now</span></p>
+          <div>
+            <h3>Associate Dentist</h3>
+            <p class="org">Aura Dental, Regina, Saskatchewan</p>
+            <ul class="pts"><li>Providing general dentistry (oral surgery, endodontics, fixed and removable prosthetics, restorations)</li></ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Apr. 2020 – Apr. 2021</span></p>
+          <div>
+            <h3>Health Science Students’ Representative</h3>
+            <p class="org">Saskatchewan Dental Student Society, University of Saskatchewan</p>
+            <ul class="pts"><li>Acted as a liaison between the dental student body and the other professional colleges</li></ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Mar. 2019 – Apr. 2022</span></p>
+          <div>
+            <h3>Student Clinician</h3>
+            <p class="org">DIRECT Dental at Saskatoon West Dental Clinic</p>
+            <ul class="pts"><li>Assisted in providing free dental care to the community by triaging patients based on the nature of their chief complaint and assisting upper-year dental students during procedures</li></ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">May 2018 – Jul. 2018</span><span class="d">May 2019 – Aug. 2019</span></p>
+          <div>
+            <h3>Bioinformatician/Research Associate</h3>
+            <p class="org">Arthur and Sonia Labatt Brain Tumour Research Centre (Huang Lab), The Hospital for Sick Children</p>
+            <ul class="pts">
+              <li>Assisted in classifying pediatric brain tumours using molecular data such as methylation</li>
+              <li>Applied bioinformatics to predict the chromatin interactions and epigenetic landscape in brain tumours</li>
+              <li>Investigated the role of C19MC miRNAs in producing a malignant primitive cell state in embryonal tumours with multilayered rosettes (ETMRs)</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Feb. 2017 – Apr. 2018</span></p>
+          <div>
+            <h3>Research/Undergraduate Thesis Student (Bioinformatics/Cancer Research)</h3>
+            <p class="org">Arthur and Sonia Labatt Brain Tumour Research Centre (Huang Lab), The Hospital for Sick Children</p>
+            <ul class="pts">
+              <li>Assisted in investigating the genetic basis of primitive neuroectodermal tumours using bioinformatics to analyze and find potential links in molecular data (i.e., next-generation sequencing data)</li>
+              <li>Utilized effective critical thinking to develop bioinformatic pipelines to efficiently process large amounts of data and yield insightful results</li>
+              <li>Used effective communication to convey findings to collaborators and colleagues and discuss the robustness of the current bioinformatics approach and possibilities for designing new tools and techniques</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Jan. 2017 – Apr. 2017</span></p>
+          <div>
+            <h3>Teaching Assistant</h3>
+            <p class="org">University of Toronto, School of the Environment (Environmental Science Research Opportunity Program, ENV299)</p>
+            <ul class="pts">
+              <li>Collaborated with students to develop an agent-based model for environmental chemistry and economic simulations and evaluated the performance of the model based on student feedback</li>
+              <li>Assisted students’ research projects by providing constructive feedback, conducting discussions and applying critical thinking and reasoning to analyze projects</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Sep. 2016 – Dec. 2016</span></p>
+          <div>
+            <h3>Research Analyst</h3>
+            <p class="org">Great Lakes Issue Management and Reporting Section, Strategic Integration Branch, Environment and Climate Change Canada, Government of Canada</p>
+            <ul class="pts">
+              <li>Assisted in evaluating the performance of a model for managing soil phosphorus using extensive analysis and critical thinking to assess accuracy</li>
+              <li>Utilized exceptional research skills to review literature on phosphorus management and chemistry to help develop the model and analyze current management policies</li>
+              <li>Developed stronger organizational skills as a result of sourcing and organizing information and evaluating and developing training manuals for use with the simulation</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">May 2016 – Aug. 2016</span></p>
+          <div>
+            <h3>Student Support Assistant</h3>
+            <p class="org">University of Toronto at Scarborough, Office of the Registrar</p>
+            <ul class="pts">
+              <li>Assisted students in resolving issues involving financial aid, programs of study and academics, and provided information about various aspects of the university</li>
+              <li>Applied strong time management skills to provide assistance to up to 20 students per hour and to prioritize students based on the urgency of questions and inquiries</li>
+              <li>Used strong interpersonal skills to ask questions to help identify the needs of students and also to provide answers effectively and in a concise manner</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Jan. 2016 – Apr. 2018</span></p>
+          <div>
+            <h3>Chemistry Tutor</h3>
+            <p class="org">University of Toronto Scarborough, Biology Students’ Association, Chemistry Society</p>
+            <ul class="pts">
+              <li>Assisted students in understanding course material for first-year introductory chemistry, provided personalized teaching and improved the marks of students by as much as one letter grade</li>
+              <li>Made use of excellent problem-solving skills to tackle challenges and convey information that can be easily understood, leading to positive student feedback</li>
+              <li>Developed organization skills to plan and make goals for students to structure their learning</li>
+              <li>Applied powerful communication skills to provide supportive feedback and advice on where to make improvements, which boosted student performance</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">May 2015 – Sep. 2015</span></p>
+          <div>
+            <h3>Ecology Lab/Research Assistant</h3>
+            <p class="org">University of Toronto at Scarborough, Cadotte Lab</p>
+            <ul class="pts">
+              <li>Assisted in collecting field data for ecological studies focusing on invasive species and pollinators and in performing lab work effectively to analyze experiments</li>
+              <li>Developed strong research skills to be able to collect data effectively, perform preliminary analysis and also suggest changes to experimental procedures for more reliable data</li>
+              <li>Used excellent interpersonal skills to coordinate data collection in a team environment and to discuss the strengths and weaknesses of the studies being performed with researchers</li>
+            </ul>
+          </div>
+        </li>
+        <li class="rv">
+          <p class="when"><span class="d">Jun. 2012 – Apr. 2015</span></p>
+          <div>
+            <h3>Mentor/General Assistant</h3>
+            <p class="org">Morningside Toronto Public Library</p>
+            <ul class="pts">
+              <li>Assisted seniors by better acquainting them with technology and helping them learn about the services that the library offers, resulting in higher rates of satisfaction</li>
+              <li>Developed communication skills through listening to and understanding the needs of different people and communicating effectively, resulting in positive feedback from patrons</li>
+              <li>Applied sound interpersonal skills to be supportive, helpful and enthusiastic to promote a welcoming atmosphere and encourage people to take advantage of what the library offers</li>
+              <li>Managed many priorities successfully when assisting multiple individuals and exercised swift decision making when asked to provide assistance by up to 15 people per hour</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="skills" aria-labelledby="h-skills">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-skills">Skills</h2>
+      <div class="skills">
+        <div class="rv">
+          <h3>Dentistry</h3>
+          <ul class="pts">
+            <li>Experienced in molar endodontics, surgical extractions, crown and bridge</li>
+            <li>Comfortable with CAD/CAM for fixed prosthodontics</li>
+            <li>Certified in nitrous minimal sedation</li>
+          </ul>
+        </div>
+        <div class="rv">
+          <h3>Interpersonal</h3>
+          <ul class="pts">
+            <li>Excellent written and oral communication skills developed through volunteer experience interacting with people in many different environments</li>
+            <li>Distinguished work ethic and able to work efficiently in a limited time span; to manage time effectively through planning and creating objectives</li>
+            <li>Advanced critical thinking and decision-making skills from tutor experience and quickly making productive decisions</li>
+            <li>Expert teamwork skills from working with colleagues, tutoring and mentoring, and able to adapt to changing environments</li>
+            <li>Effective at learning quickly for any role and changing responsibilities developed from broad volunteer experiences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="licences" aria-labelledby="h-licences">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-licences">Licences and certifications</h2>
+      <ul class="reg">
+        <li class="rv"><h3>General Dentist Licence, Saskatchewan</h3><p class="org">College of Dental Surgeons of Saskatchewan (CDSS)</p></li>
+        <li class="rv"><h3>DLOSCE</h3><p class="yr">May 2022</p><p class="org">Dental Licensure Objective Structured Clinical Examination, American Dental Association</p></li>
+        <li class="rv"><h3>NDEB Written Examination and OSCE</h3><p class="yr">Mar. 2022</p><p class="org">National Dental Examining Board of Canada</p></li>
+        <li class="rv"><h3>NBDE Part I and II</h3><p class="org">National Board Dental Examination, American Dental Association</p></li>
+        <li class="rv"><h3>Basic Life Support (BLS) for Healthcare Providers</h3><p class="yr">Jul. 2022 – Jul. 2023</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="awards" aria-labelledby="h-awards">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-awards">Awards and scholarships</h2>
+      <ul class="reg">
+        <li class="rv"><h3>3M Oral Care Canada Student Clinical Excellence Award</h3><p class="yr">2022</p><p class="org">University of Saskatchewan</p></li>
+        <li class="rv"><h3>President’s Scholar of Excellence</h3><p class="yr">2014</p><p class="org">University of Toronto</p></li>
+        <li class="rv"><h3>Entrance Scholarship</h3><p class="yr">2014</p><p class="org">University of Toronto at Scarborough</p></li>
+        <li class="rv"><h3>Dean’s List</h3><p class="yr">2015, 2016, 2017</p><p class="org">University of Toronto Scarborough</p></li>
+        <li class="rv"><h3>University of Toronto Scholar</h3><p class="yr">2015, 2016, 2017</p></li>
+        <li class="rv"><h3>A.D. Allen Memorial Scholarship</h3><p class="yr">2015</p><p class="org">University of Toronto</p></li>
+        <li class="rv"><h3>Chiu, Yvonne C. M. Memorial Scholarship in Genetics</h3><p class="yr">2017</p><p class="org">University of Toronto</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="publications" aria-labelledby="h-publications">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-publications">Publications</h2>
+      <article class="pub rv">
+        <h3>A C19MC-LIN28A-MYCN Oncogenic Circuit Driven by Hijacked Super-enhancers Is a Distinct Therapeutic Vulnerability in ETMRs: A Lethal Brain Tumor</h3>
+        <p class="src"><i>Cancer Cell</i>, 36(1), 51–67.e7, 2019</p>
+        <p class="by">Sin-Chan, P., Mumal, I., Suwal, T., Ho, B., Fan, X., Singh, I., Du, Y., Lu, M., <b>Patel, N.</b>, … Huang, A.</p>
+        <a class="doi" href="https://doi.org/10.1016/j.ccell.2019.06.002">doi.org/10.1016/j.ccell.2019.06.002</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap grid">
+      <h2 class="rv" id="h-contact">Contact</h2>
+      <div class="rv">
+        <p class="mail"><a id="mail" href="mailto:neilpatel57@gmail.com">neilpatel57@gmail.com</a><button class="copy" id="copy" type="button">Copy</button></p>
+      </div>
+    </div>
+    <footer class="wrap foot"><span>© <span id="year">2026</span> Neil Patel</span><a href="#top">Back to top</a></footer>
+  </section>
+</main>
+
+<script>
+{
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hero = document.querySelector('.hero');
+  const stage = hero.querySelector('.stage');
+  const heroIn = hero.querySelector('.hero-in');
+  const dim = hero.querySelector('.dim');
+  const bar = document.getElementById('bar');
+  const scroller = bar.querySelector('.wrap');
+  const vids = [...hero.querySelectorAll('video')];
+  const segs = [...hero.querySelectorAll('.seg')];
+  const fills = segs.map(s => s.querySelector('i'));
+  const bufs = segs.map(s => s.querySelector('b'));
+  const pp = document.getElementById('pp');
+  const links = [...document.querySelectorAll('.links a')];
+  const secs = links.map(l => document.getElementById(l.hash.slice(1)));
+  const ind = document.querySelector('.ind');
+  const FADE = 1.2;
+  let cur = 0, want = !reduce, inView = true, fadeTimer = 0, active = null, queued = false;
+
+  // Films: smaller files on phones and data-saver connections
+  const small = matchMedia('(max-width: 900px)').matches || !!(navigator.connection && navigator.connection.saveData);
+  vids.forEach((v, i) => {
+    v.muted = true;
+    v.preload = i ? 'none' : 'auto';
+    v.src = 'media/' + v.dataset.name + '-' + (small ? 720 : 1080) + '.mp4';
+    v.addEventListener('ended', () => { if (v === vids[cur]) go((cur + 1) % vids.length); });
+    v.addEventListener('playing', () => ready(vids[(i + 1) % vids.length]));
+  });
+  // Load each film (and its poster) only once the one before it is playing
+  function ready(v) {
+    if (!v.poster && v.dataset.poster) v.poster = v.dataset.poster;
+    if (v.preload !== 'auto') v.preload = 'auto';
+  }
+
+  function label() {
+    pp.classList.toggle('paused', !want);
+    pp.setAttribute('aria-pressed', String(!want));
+    pp.setAttribute('aria-label', want ? 'Pause background films' : 'Play background films');
+  }
+  function sync() {
+    if (want && inView && !document.hidden) {
+      const p = vids[cur].play();
+      if (p) p.catch(e => { if (e && e.name === 'NotAllowedError') { want = false; label(); } });
+    } else vids.forEach(x => x.pause());
+  }
+  function go(i) {
+    const prev = vids[cur];
+    cur = i;
+    const v = vids[cur];
+    if (v !== prev) {
+      clearTimeout(fadeTimer);
+      prev.classList.remove('on');
+      prev.classList.add('prev');
+      fadeTimer = setTimeout(() => { prev.classList.remove('prev'); if (prev !== vids[cur]) prev.pause(); }, FADE * 1000 + 80);
+    }
+    ready(v);
+    v.currentTime = 0;
+    v.classList.add('on');
+    segs.forEach((s, k) => { s.classList.toggle('on', k === cur); s.setAttribute('aria-current', String(k === cur)); });
+    sync();
+  }
+  function tick() {
+    if (inView) {
+      const v = vids[cur], d = v.duration;
+      if (d) {
+        fills.forEach((f, k) => { f.style.transform = 'scaleX(' + (k < cur ? 1 : k === cur ? Math.min(1, v.currentTime / d) : 0) + ')'; });
+        vids.forEach((x, k) => { const b = x.buffered; if (x.duration && b.length) bufs[k].style.transform = 'scaleX(' + Math.min(1, b.end(b.length - 1) / x.duration) + ')'; });
+        if (!v.paused && d - v.currentTime <= FADE) go((cur + 1) % vids.length);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Header: active section marker that glides between links
+  function place() {
+    if (!active) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1';
+    ind.style.width = active.offsetWidth + 'px';
+    ind.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+  }
+  function mark(a) {
+    if (a === active) return;
+    active = a;
+    links.forEach(l => { if (l === a) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    place();
+    if (a && scroller.scrollWidth > scroller.clientWidth + 1) {
+      const x = a.parentElement.offsetLeft + a.offsetLeft - (scroller.clientWidth - a.offsetWidth) / 2;
+      scroller.scrollTo({ left: x, behavior: reduce ? 'auto' : 'smooth' });
+    }
+  }
+
+  // Scroll: the page slides up over the films, which ease back and dim
+  function frame() {
+    queued = false;
+    const h = hero.offsetHeight || innerHeight, y = Math.max(0, scrollY), p = Math.min(y / h, 1);
+    if (!reduce) {
+      stage.style.transform = 'scale(' + (1 + p * 0.08).toFixed(4) + ')';
+      heroIn.style.transform = 'translate3d(0,' + (-p * 90).toFixed(1) + 'px,0)';
+      heroIn.style.opacity = String(Math.max(0, 1 - p * 1.6).toFixed(3));
+    }
+    dim.style.opacity = (p * 0.75).toFixed(3);
+    bar.classList.toggle('solid', y > h - bar.offsetHeight - 8);
+    const vis = y < h - 2;
+    if (vis !== inView) { inView = vis; hero.style.visibility = vis ? '' : 'hidden'; sync(); }
+    let a = null;
+    if (y > h * 0.6) {
+      const line = innerHeight * 0.38;
+      secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) a = links[i]; });
+      if (innerHeight + y >= root.scrollHeight - 4) a = links[links.length - 1];
+    }
+    mark(a);
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', () => { frame(); place(); });
+  if (document.fonts) document.fonts.ready.then(place);
+
+  // Sections rise into place as they arrive
+  if ('IntersectionObserver' in window && !reduce) {
+    root.classList.add('anim');
+    const reveal = new IntersectionObserver(entries => {
+      let n = 0;
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const t = e.target;
+        if (t.classList.contains('rv')) t.style.transitionDelay = (Math.min(n++, 6) * 70) + 'ms';
+        t.classList.add('in');
+        reveal.unobserve(t);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.rv, .sec').forEach(el => reveal.observe(el));
+    addEventListener('beforeprint', () => document.querySelectorAll('.rv, .sec').forEach(el => el.classList.add('in')));
+  }
+
+  // Controls
+  pp.addEventListener('click', () => { want = !want; label(); sync(); });
+  segs.forEach((s, i) => s.addEventListener('click', () => { want = true; label(); go(i); }));
+  document.addEventListener('visibilitychange', sync);
+
+  const copyBtn = document.getElementById('copy'), mail = document.getElementById('mail');
+  let copyTimer = 0;
+  function said(t) { copyBtn.textContent = t; clearTimeout(copyTimer); copyTimer = setTimeout(() => { copyBtn.textContent = 'Copy'; }, 2000); }
+  function select() { const r = document.createRange(); r.selectNodeContents(mail); const s = getSelection(); s.removeAllRanges(); s.addRange(r); said('Selected'); }
+  copyBtn.addEventListener('click', () => {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(mail.textContent).then(() => said('Copied'), select);
+    else select();
+  });
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  label();
+  frame();
+  sync();
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
